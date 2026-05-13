@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script defer type="module" src="script.js"></script>
+    <title>Irritated Login Validation</title>
+</head>
+<body>
+    <div class="frame">
+        
+        <form class="form1" action="">
+        <h1>Sign In</h1>
+        <hr>
+        <div class="con"    >
+        <div>
+        <label for="email_u">Email</label>
+        <input type="email" id='email_u' required>
+        </div>
+        <div style="display: flex; gap: 1rem; justify-content: space-evenly;" class="country">            
+            <div>
+            <label for="country_i">Country</label>
+            <input type="text" id="country_i" required >
+            </div>
+            <div>
+            <label for="postal_i">Postal Code</label>
+            <input type="text" id="postal_i" required>
+            </div>
+        </div>
+        <div style="display: flex; gap: 1rem; justify-content: right;" class="password">
+            <div>
+            <label for="password_i">Password</label>
+            <input type="password" required id="password_i">
+            </div>
+            <div>
+            <label for="password_c">Confirm Password</label>
+            <input type="password" required id="password_c">
+            </div>
+        </div>
+        <button class="submit_b" type="submit">Submit...</button>
+        </div>
+        </form>
+    </div>
+</body>
+</html>
