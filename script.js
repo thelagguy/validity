@@ -6,7 +6,7 @@ const password_i=document.querySelector('#password_i');
 const password_c=document.querySelector('#password_c');
 const submit_b =document.querySelector('.submit_b');
 
-
+  const errormsg =document.createElement('div');
 form.addEventListener('input',(e)=>{
     let node =null;
     switch(e.target){
@@ -31,26 +31,16 @@ form.addEventListener('input',(e)=>{
 
         break;
     }
-    if (node !=null){ 
-    node.validity.typeMismatch ? node.setCustomValidity('Please Make sure its the right type') : node.setCustomValidity('');
-    }
+        if (node.validity.typeMismatch){
+      
+        errormsg.className ='error';
+        errormsg.textContent =`Please enter a suitable value! A real email address`;
+        const location =node.parentElement ;
+        location.appendChild(errormsg) ;
+        console.log(errormsg,location);
+        } else{
+            errormsg.textContent ='Good to Go';
+            errormsg.setAttribute('style','background-color:lime ;');
+        }
    
 });
-
-submit_b.addEventListener('click',(e)=>{
-     let flag =0 ;
-    form.childNodes.forEach(child=>{
-        if (child.tagName =='INPUT'){
-            if (child.validity.valueMissing ==true){
-                flag++;
-            }
-        }
-            
-       
-
-    }) ;
-    if (flag > 0){
-        e.preventDefault();
-        alert("please make sure to enter values in each section!") ;
-    } else (alert('High five!, Bazinga')) 
-}) 
